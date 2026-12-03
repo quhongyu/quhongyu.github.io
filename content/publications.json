@@ -98,6 +98,15 @@
     "topics": []
   },
   {
+    "title": "MLLM-Assisted Attribute Contrastive Network for Zero-Shot Object Counting",
+    "authors": "Yankang Ji, <b>Hongyu Qu</b>, Chufan Yi, Fang Zhao, Zheng Zhang, Guo-Sen Xie",
+    "venue": "AAAI Conference on Artificial Intelligence (<b>AAAI</b>), 2027.",
+    "year": 2027,
+    "image": "AAAI2027-MACN.png",
+    "url": "https://openreview.net/forum?id=nZiL6TdS3V",
+    "topics": []
+  },
+  {
     "title": "Locality-aware cross-modal correspondence learning for dense audio-visual events localization",
     "authors": "Ling Xing, <b>Hongyu Qu</b>, Rui Yan, Xiangbo Shu, Jinhui Tang",
     "venue": "IEEE Transactions on Circuits and Systems for Video Technology (<b>TCSVT</b>), 2025.",

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 const root = new URL('../', import.meta.url);
 const html = await readFile(new URL('index.html', root), 'utf8');
 const papers = JSON.parse(await readFile(new URL('content/publications.json', root), 'utf8'));
-assert.equal(papers.length, 19, 'Preserve the original 13 publications and six added preprints.');
+assert.equal(papers.length, 20, 'Preserve the 14 accepted publications and six preprints.');
 const topics = ['MLLM', 'Video Understanding (eg. Video LLM, Video Agent)', 'Embodied AI', 'Efficient AI'];
 const filterLabels = [...html.matchAll(/class="filter"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]);
 assert.deepEqual(filterLabels, ['All', ...topics], 'All and the four research filters must appear in the requested order.');
