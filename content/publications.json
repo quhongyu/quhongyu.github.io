@@ -116,6 +116,9 @@
     "url": "https://arxiv.org/abs/2409.07967",
     "topics": [
       "Video Understanding (eg. Video LLM, Video Agent)"
+    ],
+    "scholarAliases": [
+      "Locality-aware cross-modal correspondence learning for dense audio-visual events detection"
     ]
   },
   {

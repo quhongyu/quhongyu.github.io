@@ -1,10 +1,12 @@
 import { readFile, writeFile, mkdir, cp } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { normalizeTitle } from './update-citations.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const data = JSON.parse(await readFile(path.join(root, 'content/publications.json'), 'utf8'));
 const profile = JSON.parse(await readFile(path.join(root, 'content/profile.json'), 'utf8'));
 const scholar = JSON.parse(await readFile(path.join(root, 'content/scholar.json'), 'utf8'));
+const citationRecords = new Map((scholar.papers || []).map(paper => [normalizeTitle(paper.title), paper]));
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const external = 'target="_blank" rel="noopener noreferrer"';
 const newsDate = date => `${['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'][Number(date.slice(5)) - 1]} ${date.slice(0, 4)}`;
@@ -24,7 +26,9 @@ const papers = [...selectedPapers].sort((a, b) => publicationPriority(a) - publi
   const authors = paper.projectRole === 'Project Leader' ? contributionAuthors.replace('<b>Hongyu Qu</b>', '<b>Hongyu Qu</b><sup class="contribution-marker" title="Project leader">‡</sup>') : contributionAuthors;
   const displayTopics = isLeadContribution(paper) ? paper.topics : ['MLLM'];
   const highlight = paper.esiHighlyCited ? '<span class="paper-highlight">ESI Highly Cited Paper</span>' : '';
-  return `<article class="paper" data-topics="${escape(JSON.stringify(displayTopics))}"><figure class="paper-image"><span class="badge${paper.status === 'preprint' ? ' badge-preprint' : ''}">${escape(venue)} ${paper.year}</span><img src="Figures/${escape(paper.image)}" alt="Overview of ${escape(paper.title)}" width="460" height="286" loading="lazy"></figure><div class="paper-text"><h3>${title}</h3><p class="authors">${authors}</p><p class="venue">${paper.venue}</p><div class="paper-links">${highlight}${links}${paper.code ? `<a href="${escape(paper.code)}" ${external}>[Code]</a>` : ''}</div></div></article>`;
+  const citation = citationRecords.get(normalizeTitle(paper.title));
+  const citationLink = citation && Number.isInteger(citation.citations) ? `<a class="paper-citations" href="${escape(citation.url)}" ${external} title="Google Scholar citations · Updated ${escape(citation.checkedAt)}" aria-label="${citation.citations} Google Scholar citations for ${escape(paper.title)}">Cited by <b>${citation.citations}</b></a>` : `<a class="paper-citations citation-pending" href="https://scholar.google.com/scholar?q=${escape(encodeURIComponent('"' + paper.title + '"'))}" ${external} title="View citations on Google Scholar; count not yet available">Citations ↗</a>`;
+  return `<article class="paper" data-topics="${escape(JSON.stringify(displayTopics))}"><figure class="paper-image"><span class="badge${paper.status === 'preprint' ? ' badge-preprint' : ''}">${escape(venue)} ${paper.year}</span><img src="Figures/${escape(paper.image)}" alt="Overview of ${escape(paper.title)}" width="460" height="286" loading="lazy"></figure><div class="paper-text"><h3>${title}</h3><p class="authors">${authors}</p><p class="venue">${paper.venue}</p><div class="paper-links">${highlight}${links}${paper.code ? `<a href="${escape(paper.code)}" ${external}>[Code]</a>` : ''}${citationLink}</div></div></article>`;
 }).join('\n');
 const services = `<div class="services-grid">${Object.entries(profile.services).map(([heading, entries]) => `<div><h3>${escape(heading)}</h3><ul>${entries.map(entry => `<li>${escape(entry)}</li>`).join('')}</ul></div>`).join('')}</div>`;
 const template = await readFile(path.join(root, 'index.template.html'), 'utf8');
@@ -39,7 +43,7 @@ const venueCounts = entries => {
   }
   return [...counts].map(([venue, count]) => `${count} ${escape(venue)}`).join(', ');
 };
-const stats = `<a href="${escape(scholar.url)}" ${external}>Google Scholar citations: ${scholar.citations}</a> (as of <time datetime="${escape(scholar.checkedAt)}">${escape(scholar.checkedAt)}</time>) · Accepted: ${firstAuthor.length} first-author (${venueCounts(firstAuthor)}) / ${coFirstAuthor.length} co-first-author (${venueCounts(coFirstAuthor)}) (excluding preprints).`;
+const stats = `<a href="${escape(scholar.url)}" ${external}>Google Scholar citations: ${scholar.citations}</a> (updated <time datetime="${escape(scholar.checkedAt)}">${escape(scholar.checkedAt)}</time>; synced daily) · Accepted: ${firstAuthor.length} first-author (${venueCounts(firstAuthor)}) / ${coFirstAuthor.length} co-first-author (${venueCounts(coFirstAuthor)}) (excluding preprints).`;
 const html = template.replace('{{NEWS}}', news).replace('{{FILTERS}}', filters).replace('{{PUBLICATIONS}}', papers).replace('{{SERVICES}}', services).replace('{{RESEARCH_STATS}}', stats).replaceAll('{{PUBLICATION_COUNT}}', selectedPapers.length);
 await writeFile(path.join(root, 'index.html'), html);
 await mkdir(path.join(root, 'dist'), { recursive: true });

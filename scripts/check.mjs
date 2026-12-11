@@ -1,9 +1,19 @@
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { normalizeTitle } from './update-citations.mjs';
 const root = new URL('../', import.meta.url);
 const html = await readFile(new URL('index.html', root), 'utf8');
 const papers = JSON.parse(await readFile(new URL('content/publications.json', root), 'utf8'));
+const scholar = JSON.parse(await readFile(new URL('content/scholar.json', root), 'utf8'));
+assert(Number.isInteger(scholar.citations) && scholar.citations >= 0, 'Invalid Scholar citation total.');
+assert.equal(new Set(scholar.papers.map(paper => normalizeTitle(paper.title))).size, scholar.papers.length, 'Duplicate citation records.');
+for (const entry of scholar.papers) {
+  assert(Number.isInteger(entry.citations) && entry.citations >= 0, 'Unknown citation counts must not become zero.');
+  assert.equal(new URL(entry.url).origin, 'https://scholar.google.com');
+  assert(entry.citationId.startsWith('X6-IzF4AAAAJ:'));
+  assert(/^\d{4}-\d{2}-\d{2}$/.test(entry.checkedAt));
+}
 assert.equal(papers.length, 20, 'Preserve the full publication archive.');
 const topics = ['MLLM', 'Video Understanding (eg. Video LLM, Video Agent)', 'Embodied AI', 'Efficient AI'];
 const filterLabels = [...html.matchAll(/class="filter"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]);
@@ -12,6 +22,13 @@ assert.equal(new Set(papers.map(paper => paper.title.toLowerCase())).size, paper
 assert.equal(papers.filter(paper => paper.status === 'preprint').length, 6);
 const articles = [...html.matchAll(/<article class="paper"[\s\S]*?<\/article>/g)].map(match => match[0]);
 assert.equal(articles.length, 15, 'Show lead contributions and the two additional MLLM collaborations.');
+for (const article of articles) {
+  const paper = papers.find(paper => article.includes(`src="Figures/${paper.image}"`));
+  const citation = scholar.papers.find(entry => normalizeTitle(entry.title) === normalizeTitle(paper.title));
+  assert.equal((article.match(/class="paper-citations(?: citation-pending)?"/g) || []).length, 1, 'Each publication needs a citation link.');
+  if (citation) assert(article.includes(`Cited by <b>${citation.citations}</b>`), `Stale citation count for ${paper.title}.`);
+  else assert(article.includes('citation-pending'), 'Unmatched citations must not show an invented count.');
+}
 assert(html.includes('Showing 15 of 15 publications'), 'Initial publication count is stale.');
 assert.equal(papers.filter(paper => articles.some(article => article.includes(paper.title))).length, 15, 'Missing or duplicated selected publications.');
 for (const image of ['AAAI2027-MACN.png', 'TCSVT2025.png', 'IJCAI2025_YR.png', 'IJCAI25_GWX.png', 'TMM2024_ghl.png']) {
@@ -47,4 +64,4 @@ for (const paper of papers) {
   await access(new URL('Figures/' + paper.image, root));
 }
 assert.equal(await readFile(new URL('dist/index.html', root), 'utf8'), html, 'Deployment output differs.');
-console.log(`Passed: 15 selected publications from ${papers.length} records, research filters, contribution markers, ESI highlight, local assets, section links, and deployment output.`);
+console.log(`Passed: 15 selected publications from ${papers.length} records, Scholar citation badges, research filters, contribution markers, ESI highlight, local assets, section links, and deployment output.`);
