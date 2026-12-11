@@ -43,7 +43,7 @@ const venueCounts = entries => {
   }
   return [...counts].map(([venue, count]) => `${count} ${escape(venue)}`).join(', ');
 };
-const stats = `<a href="${escape(scholar.url)}" ${external}>Google Scholar citations: ${scholar.citations}</a> (updated <time datetime="${escape(scholar.checkedAt)}">${escape(scholar.checkedAt)}</time>; synced daily) · Accepted: ${firstAuthor.length} first-author (${venueCounts(firstAuthor)}) / ${coFirstAuthor.length} co-first-author (${venueCounts(coFirstAuthor)}) (excluding preprints).`;
+const stats = `<a href="${escape(scholar.url)}" ${external}>Google Scholar citations: ${scholar.citations}</a> (updated <time datetime="${escape(scholar.checkedAt)}">${escape(scholar.checkedAt)}</time>) · Accepted: ${firstAuthor.length} first-author (${venueCounts(firstAuthor)}) / ${coFirstAuthor.length} co-first-author (${venueCounts(coFirstAuthor)}) (excluding preprints).`;
 const html = template.replace('{{NEWS}}', news).replace('{{FILTERS}}', filters).replace('{{PUBLICATIONS}}', papers).replace('{{SERVICES}}', services).replace('{{RESEARCH_STATS}}', stats).replaceAll('{{PUBLICATION_COUNT}}', selectedPapers.length);
 await writeFile(path.join(root, 'index.html'), html);
 await mkdir(path.join(root, 'dist'), { recursive: true });

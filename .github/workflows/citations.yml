@@ -25,21 +25,37 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: '22'
       - name: Verify citation parser
         run: node --test scripts/citations.test.mjs
+      - name: Check Scholar API configuration
+        id: configuration
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: |
+          if [ -z "$SERPAPI_KEY" ]; then
+            echo 'enabled=false' >> "$GITHUB_OUTPUT"
+            echo '::warning::Automatic Scholar refresh needs the SERPAPI_KEY repository secret. The saved citation snapshot will be kept.'
+            echo 'Add the SERPAPI_KEY repository Actions secret, then run this workflow again to enable daily Scholar updates.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'enabled=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Refresh Google Scholar citations
+        if: steps.configuration.outputs.enabled == 'true'
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: node scripts/update-citations.mjs
       - name: Build and check the homepage
         run: |
           node scripts/build.mjs
           node scripts/check.mjs
       - name: Save the verified citation snapshot
+        if: steps.configuration.outputs.enabled == 'true'
         run: |
           git add content/scholar.json index.html
           if ! git diff --cached --quiet; then
