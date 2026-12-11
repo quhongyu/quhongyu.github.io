@@ -26,7 +26,7 @@ for (const article of articles) {
   const paper = papers.find(paper => article.includes(`src="Figures/${paper.image}"`));
   const citation = scholar.papers.find(entry => normalizeTitle(entry.title) === normalizeTitle(paper.title));
   assert.equal((article.match(/class="paper-citations(?: citation-pending)?"/g) || []).length, 1, 'Each publication needs a citation link.');
-  if (citation) assert(article.includes(`[Cited by <b>${citation.citations}</b>]`), `Missing brackets or stale citation count for ${paper.title}.`);
+  if (citation) assert(article.includes(`>Cited by <b>${citation.citations}</b></a>`), `Unexpected brackets or stale citation count for ${paper.title}.`);
   else assert(article.includes('citation-pending'), 'Unmatched citations must not show an invented count.');
 }
 assert(html.includes('Showing 15 of 15 publications'), 'Initial publication count is stale.');
