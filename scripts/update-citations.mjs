@@ -39,6 +39,29 @@ export function parseScholar(html, profileUrl) {
   return { citations: Number(total), rows };
 }
 
+export function parseSerpApi(payload, profileUrl) {
+  const user = new URL(profileUrl).searchParams.get('user');
+  const citations = payload.cited_by?.table?.find(entry => entry.citations)?.citations?.all;
+  if (payload.error || payload.search_metadata?.status !== 'Success' || payload.search_parameters?.author_id !== user || !Number.isInteger(citations) || citations < 0 || !Array.isArray(payload.articles)) {
+    throw new Error('Invalid or unsuccessful Scholar API response; keeping the previous citation data.');
+  }
+  const rows = [];
+  for (const article of payload.articles) {
+    if (!article.title || !article.citation_id?.startsWith(`${user}:`)) throw new Error('Scholar API publication ID mismatch.');
+    // An omitted count is unknown, not an asserted zero. Keep any cached value.
+    if (article.cited_by?.value === undefined) continue;
+    if (!Number.isInteger(article.cited_by.value) || article.cited_by.value < 0) throw new Error('Invalid Scholar API citation count.');
+    const detail = new URL(profileUrl);
+    detail.searchParams.set('view_op', 'view_citation');
+    detail.searchParams.set('citation_for_view', article.citation_id);
+    const link = new URL(article.cited_by.link || article.link || detail.href);
+    if (link.origin !== 'https://scholar.google.com' || !['/scholar', '/citations'].includes(link.pathname)) throw new Error('Unexpected Scholar API citation link.');
+    rows.push({ title: article.title, citationId: article.citation_id, citations: article.cited_by.value, url: link.href });
+  }
+  if (rows.length < 5 || new Set(rows.map(row => row.citationId)).size !== rows.length) throw new Error('Incomplete Scholar API response; keeping the previous citation data.');
+  return { citations, rows };
+}
+
 export function refreshCitations(previous, publications, profile, checkedAt) {
   if (profile.citations < previous.citations / 2) throw new Error('Scholar total dropped by more than half; keeping the previous citation data for review.');
   const warnings = [];
@@ -74,19 +97,25 @@ async function main() {
   const previous = JSON.parse(await readFile(path.join(root, 'content/scholar.json'), 'utf8'));
   const publications = JSON.parse(await readFile(path.join(root, 'content/publications.json'), 'utf8'));
   const fixture = process.argv.indexOf('--html');
-  let html;
+  let profile;
   if (fixture !== -1) {
-    html = await readFile(path.resolve(process.argv[fixture + 1]), 'utf8');
+    profile = parseScholar(await readFile(path.resolve(process.argv[fixture + 1]), 'utf8'), previous.url);
+  } else if (process.env.SERPAPI_KEY) {
+    const url = new URL('https://serpapi.com/search.json');
+    url.search = new URLSearchParams({ engine: 'google_scholar_author', author_id: new URL(previous.url).searchParams.get('user'), hl: 'en', num: '100', api_key: process.env.SERPAPI_KEY }).toString();
+    const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
+    if (!response.ok) throw new Error(`Scholar API HTTP ${response.status}; check SERPAPI_KEY and the account quota. Previous data was preserved.`);
+    profile = parseSerpApi(await response.json(), previous.url);
   } else {
     const url = new URL(previous.url);
     url.searchParams.set('cstart', '0');
     url.searchParams.set('pagesize', '100');
     const response = await fetch(url, { headers: { 'Accept-Language': 'en-US,en;q=0.9' }, signal: AbortSignal.timeout(30000) });
     if (!response.ok) throw new Error(`Scholar HTTP ${response.status}; keeping the previous citation data.`);
-    html = await response.text();
+    profile = parseScholar(await response.text(), previous.url);
   }
   const checkedAt = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Shanghai' });
-  const result = refreshCitations(previous, publications, parseScholar(html, previous.url), checkedAt);
+  const result = refreshCitations(previous, publications, profile, checkedAt);
   for (const warning of result.warnings) console.warn(warning);
   await writeFile(path.join(root, 'content/scholar.json'), JSON.stringify(result.data, null, 2) + '\n');
   console.log(`Updated ${result.matched}/${publications.length} publications from Google Scholar (${result.data.citations} total citations, ${checkedAt}).`);

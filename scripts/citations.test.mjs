@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseScholar, refreshCitations } from './update-citations.mjs';
+import { parseScholar, parseSerpApi, refreshCitations } from './update-citations.mjs';
 
 const url = 'https://scholar.google.com/citations?user=example&hl=en';
 const publications = Array.from({ length: 5 }, (_, i) => ({ title: `Paper ${i}` }));
@@ -37,4 +37,22 @@ test('uses cached Scholar IDs when the indexed title changes and supports explic
 test('refuses suspicious total changes and insufficient matches', () => {
   assert.throws(() => refreshCitations({ citations: 300, url }, publications, parsed, '2026-12-11'));
   assert.throws(() => refreshCitations({ citations: 100, url }, publications.map(p => ({ title: 'Unmatched ' + p.title })), parsed, '2026-12-11'));
+});
+
+const apiFixture = {
+  search_metadata: { status: 'Success' }, search_parameters: { author_id: 'example' },
+  cited_by: { table: [{ citations: { all: 123 } }] },
+  articles: parsed.rows.map(row => ({ title: row.title, citation_id: row.citationId, link: row.url, cited_by: { value: row.citations, link: row.url } }))
+};
+test('Scholar API preserves the same source, zeroes, and citing-paper links', () => {
+  assert.deepEqual(parseSerpApi(apiFixture, url), parsed);
+  const unknown = structuredClone(apiFixture);
+  unknown.articles.push({ title: 'Unknown count', citation_id: 'example:unknown' });
+  assert.equal(parseSerpApi(unknown, url).rows.length, 5);
+});
+test('Scholar API rejects errors, wrong authors, invalid counts, and unrelated URLs', () => {
+  for (const mutate of [p => { p.error = 'Quota exhausted'; }, p => { p.search_parameters.author_id = 'other'; }, p => { p.articles[0].cited_by.value = null; }, p => { p.articles[0].cited_by.link = 'https://example.com/'; }]) {
+    const payload = structuredClone(apiFixture); mutate(payload);
+    assert.throws(() => parseSerpApi(payload, url));
+  }
 });
