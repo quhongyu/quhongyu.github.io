@@ -1,0 +1,55 @@
+name: Update Google Scholar citations
+
+on:
+  schedule:
+    - cron: '17 2 * * *' # Daily at 10:17 Asia/Shanghai (GitHub may delay scheduled runs).
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/citations.yml'
+      - 'scripts/update-citations.mjs'
+      - 'scripts/citations.test.mjs'
+      - 'content/publications.json'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: scholar-citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify citation parser
+        run: node --test scripts/citations.test.mjs
+      - name: Refresh Google Scholar citations
+        run: node scripts/update-citations.mjs
+      - name: Build and check the homepage
+        run: |
+          node scripts/build.mjs
+          node scripts/check.mjs
+      - name: Save the verified citation snapshot
+        run: |
+          git add content/scholar.json index.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update Google Scholar citation counts'
+            git push origin HEAD:main
+          fi
+      # A GITHUB_TOKEN push alone does not trigger branch-based GitHub Pages.
+      - name: Publish the updated branch to GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq '.status'

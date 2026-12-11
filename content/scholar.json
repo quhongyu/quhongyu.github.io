@@ -1,5 +1,140 @@
 {
-  "citations": 511,
-  "checkedAt": "2026-11-26",
-  "url": "https://scholar.google.com/citations?user=X6-IzF4AAAAJ&hl=en"
+  "citations": 508,
+  "checkedAt": "2026-12-11",
+  "url": "https://scholar.google.com/citations?user=X6-IzF4AAAAJ&hl=en",
+  "papers": [
+    {
+      "title": "Spatio-temporal Decoupled Knowledge Compensator for Few-Shot Action Recognition",
+      "citationId": "X6-IzF4AAAAJ:HDshCWvjkbEC",
+      "citations": 47,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14815559506885022568",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Learning Clustering-based Prototypes for Compositional Zero-shot Learning",
+      "citationId": "X6-IzF4AAAAJ:iH-uZ7U-co4C",
+      "citations": 90,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6202270533011557923",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "OmniGaze: Reward-inspired Generalizable Gaze Estimation in the Wild",
+      "citationId": "X6-IzF4AAAAJ:JV2RwH3_ST0C",
+      "citations": 27,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4248250242508338811",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "MVP-Shot: Multi-Velocity Progressive-Alignment Framework for Few-Shot Action Recognition",
+      "citationId": "X6-IzF4AAAAJ:eQOLeE2rZwMC",
+      "citations": 114,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17066117966075332513",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Test-time Counterfactual Calibration for Hallucination-Resistant Temporal Grounding",
+      "citationId": "X6-IzF4AAAAJ:70eg2SAEIzsC",
+      "citations": 2,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2851608972619238435",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Learning Gaussian Mixture-distributed Prototypes for 3D Scene Graph Generation from RGB-D Sequences",
+      "citationId": "X6-IzF4AAAAJ:lSLTfruPkqcC",
+      "citations": 0,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=X6-IzF4AAAAJ&pagesize=100&citation_for_view=X6-IzF4AAAAJ:lSLTfruPkqcC",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Condensed Test-Time Adaptation of VLMs for Action Recognition",
+      "citationId": "X6-IzF4AAAAJ:J_g5lzvAfSwC",
+      "citations": 2,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13652570840593932984",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "DTS-TPT: Dual Temporal-Sync Test-time Prompt Tuning for Zero-shot Activity Recognition",
+      "citationId": "X6-IzF4AAAAJ:ZeXyd9-uunAC",
+      "citations": 11,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11612994586888281072",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "CLEGAN: Toward Low-Light Image Enhancement for UAVs via Self-Similarity Exploitation",
+      "citationId": "X6-IzF4AAAAJ:YsMSGLbcyi4C",
+      "citations": 44,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3930523174911665999",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Locality-aware cross-modal correspondence learning for dense audio-visual events localization",
+      "citationId": "X6-IzF4AAAAJ:BqipwSGYUEgC",
+      "citations": 81,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3797347105368196609,5257285521984498124",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "TEST-V: TEst-time Support-set Tuning for Zero-shot Video Classification",
+      "citationId": "X6-IzF4AAAAJ:r0BpntZqJG4C",
+      "citations": 7,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7041327377597423781",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Reliable and Diverse Hierarchical Adapter for Zero-shot Video Classification",
+      "citationId": "X6-IzF4AAAAJ:M3NEmzRMIkIC",
+      "citations": 5,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9930138896814134943",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Hierarchical Motion-Enhanced Matching Framework for Few-shot Action Recognition",
+      "citationId": "X6-IzF4AAAAJ:j3f4tGmQtD8C",
+      "citations": 15,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2565065246335598506",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Dual Latent Memory in Vision-Language-Action Models for Robotic Manipulation",
+      "citationId": "X6-IzF4AAAAJ:RYcK_YlVTxYC",
+      "citations": 11,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10535579070808989680",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Beyond Retrieval: Progressive Latent Memory Evolution for Streaming Video Understanding",
+      "citationId": "X6-IzF4AAAAJ:35N4QoGY0k4C",
+      "citations": 4,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=18339092425974969588",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "RSIPO: Recursive Self-Improving Policy Optimization for Agentic Reinforcement Learning via Skill-Policy Co-Evolution",
+      "citationId": "X6-IzF4AAAAJ:2P1L_qKh6hAC",
+      "citations": 4,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9661241198564135975",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "Hierarchical Relation-augmented Representation Generalization for Few-shot Action Recognition",
+      "citationId": "X6-IzF4AAAAJ:maZDTaKrznsC",
+      "citations": 2,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1760629442604981054",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "MedJev: A System One Vision-Language Decision Model for Fast and Effective Medical Image Understanding",
+      "citationId": "X6-IzF4AAAAJ:M05iB0D1s5AC",
+      "citations": 1,
+      "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6829807566994639277",
+      "checkedAt": "2026-12-11"
+    },
+    {
+      "title": "HiFOR: Hierarchical Foresight with Action-Guided World Grounding for Vision-Language-Action Model",
+      "citationId": "X6-IzF4AAAAJ:ldfaerwXgEUC",
+      "citations": 0,
+      "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=X6-IzF4AAAAJ&pagesize=100&citation_for_view=X6-IzF4AAAAJ:ldfaerwXgEUC",
+      "checkedAt": "2026-12-11"
+    }
+  ]
 }

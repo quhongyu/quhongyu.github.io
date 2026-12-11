@@ -9,7 +9,7 @@ Static academic homepage built with HTML, CSS and JavaScript. It includes biogra
 - Edit `index.template.html` for biography, research interests, honors and experiences.
 - Edit `content/publications.json` for publications, author contribution markers, categories and project roles.
 - Edit `content/profile.json` for news and academic service.
-- Edit `content/scholar.json` for the dated Google Scholar citation snapshot.
+- Google Scholar totals and per-paper counts in `content/scholar.json` are refreshed automatically.
 - Add publication figures to `Figures/`.
 - Edit `assets/style.css` and `assets/main.js` for appearance and interactions.
 
@@ -30,6 +30,16 @@ The page selects first-author, co-first-author and Project Leader contributions.
 Publications are ordered as accepted first-author papers, accepted co-first-author papers, first-author arXiv papers, then other retained coauthored work, with newer years first within each group. Empty `topics` arrays keep selected papers visible only under All. Set `esiHighlyCited: true` to add the ESI Highly Cited Paper label.
 
 The original website is retained on the backup branch [backup/homepage-before-redesign-2026-11-26](https://github.com/quhongyu/quhongyu.github.io/tree/backup/homepage-before-redesign-2026-11-26).
+
+## Automatic citation updates
+
+Every displayed publication, including arXiv preprints, has a Google Scholar citation badge. Positive counts link to the citing papers; a genuine zero links to the paper's Scholar record. The total and last successful check date remain in the authorship legend.
+
+The `Update Google Scholar citations` GitHub Actions workflow runs daily at approximately 10:17 China/Singapore time, and can also be run manually from the Actions tab. It fetches the public Scholar profile, updates the snapshot, rebuilds and checks the page, commits changed data and HTML, and explicitly requests a GitHub Pages build. No API key or additional secret is required. This is a daily snapshot, not a live request on each visitor's browser; Scholar indexing and GitHub scheduling can add delays. GitHub can disable scheduled workflows after 60 days of repository inactivity; re-enable the workflow in Actions if necessary.
+
+Run `npm run citations`, `npm run build` and `npm run check` to refresh locally. `npm run test:citations` checks the parser and failure handling. `node scripts/update-citations.mjs --html /path/to/profile.html` uses a previously fetched profile for an offline check.
+
+Papers initially match by their complete normalized titles. Later updates prefer the stored Scholar publication ID so a Scholar title change does not lose its count. If a new paper has a different indexed title, add `scholarAliases: ["Exact title on Google Scholar"]` or `scholarId: "X6-IzF4AAAAJ:paper-id"` to its publication record. No fuzzy title matching is used. An unmatched entry keeps its previous count and date; a paper without any verified count gets a Scholar citation-search link rather than an invented zero. A blocked, malformed or incomplete profile leaves the previous snapshot intact and fails the workflow visibly.
 
 ## Attribution
 
