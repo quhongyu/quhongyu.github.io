@@ -48,15 +48,17 @@ export function parseSerpApi(payload, profileUrl) {
   const rows = [];
   for (const article of payload.articles) {
     if (!article.title || !article.citation_id?.startsWith(`${user}:`)) throw new Error('Scholar API publication ID mismatch.');
-    // An omitted count is unknown, not an asserted zero. Keep any cached value.
-    if (article.cited_by?.value === undefined) continue;
-    if (!Number.isInteger(article.cited_by.value) || article.cited_by.value < 0) throw new Error('Invalid Scholar API citation count.');
+    // Empty API counts are unknown, not an asserted zero. Keep any cached value.
+    const rawCount = article.cited_by?.value;
+    if (rawCount === undefined || rawCount === null || rawCount === '') continue;
+    const count = typeof rawCount === 'string' && /^\d+(?:,\d{3})*$/.test(rawCount) ? Number(rawCount.replaceAll(',', '')) : rawCount;
+    if (!Number.isSafeInteger(count) || count < 0) throw new Error(`Invalid Scholar API citation count for ${article.title}.`);
     const detail = new URL(profileUrl);
     detail.searchParams.set('view_op', 'view_citation');
     detail.searchParams.set('citation_for_view', article.citation_id);
     const link = new URL(article.cited_by.link || article.link || detail.href);
     if (link.origin !== 'https://scholar.google.com' || !['/scholar', '/citations'].includes(link.pathname)) throw new Error('Unexpected Scholar API citation link.');
-    rows.push({ title: article.title, citationId: article.citation_id, citations: article.cited_by.value, url: link.href });
+    rows.push({ title: article.title, citationId: article.citation_id, citations: count, url: link.href });
   }
   if (rows.length < 5 || new Set(rows.map(row => row.citationId)).size !== rows.length) throw new Error('Incomplete Scholar API response; keeping the previous citation data.');
   return { citations, rows };
