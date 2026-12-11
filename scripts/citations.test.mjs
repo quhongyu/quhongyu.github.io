@@ -50,8 +50,17 @@ test('Scholar API preserves the same source, zeroes, and citing-paper links', ()
   unknown.articles.push({ title: 'Unknown count', citation_id: 'example:unknown' });
   assert.equal(parseSerpApi(unknown, url).rows.length, 5);
 });
+test('Scholar API accepts numeric strings and preserves unknown counts as unknown', () => {
+  const payload = structuredClone(apiFixture);
+  payload.articles.forEach(article => { article.cited_by.value = String(article.cited_by.value); });
+  payload.articles.push({ title: 'Null count', citation_id: 'example:null', cited_by: { value: null } });
+  payload.articles.push({ title: 'Empty count', citation_id: 'example:empty', cited_by: { value: '' } });
+  assert.deepEqual(parseSerpApi(payload, url), parsed);
+  payload.articles[4].cited_by.value = '1,234';
+  assert.equal(parseSerpApi(payload, url).rows[4].citations, 1234);
+});
 test('Scholar API rejects errors, wrong authors, invalid counts, and unrelated URLs', () => {
-  for (const mutate of [p => { p.error = 'Quota exhausted'; }, p => { p.search_parameters.author_id = 'other'; }, p => { p.articles[0].cited_by.value = null; }, p => { p.articles[0].cited_by.link = 'https://example.com/'; }]) {
+  for (const mutate of [p => { p.error = 'Quota exhausted'; }, p => { p.search_parameters.author_id = 'other'; }, p => { p.articles[0].cited_by.value = 'N/A'; }, p => { p.articles[0].cited_by.value = -1; }, p => { p.articles[0].cited_by.link = 'https://example.com/'; }]) {
     const payload = structuredClone(apiFixture); mutate(payload);
     assert.throws(() => parseSerpApi(payload, url));
   }
