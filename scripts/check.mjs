@@ -61,8 +61,8 @@ assert(summary && summary.includes('Accepted papers') && summary.includes('arXiv
 assert(summary.includes(`Google Scholar citations: ${scholar.citations}`) && summary.includes(`datetime="${scholar.checkedAt}"`));
 const totals = [...summary.matchAll(/class="author-total">(\d+)<\/strong>.*?class="author-role">([^<]+)<\/span>.*?class="author-venues">([^<]+)<\/span>/g)];
 assert.deepEqual(totals.map(match => match.slice(1)), [
-  ['4', 'Sole first author', 'TPAMI · ICLR · NeurIPS · TMM'],
-  ['5', 'Co-first author', 'ECCV · ICML · CVPR · IJCAI · TGRS']
+  ['4', 'First author', 'TPAMI&nbsp;×1 · ICLR&nbsp;×1 · NeurIPS&nbsp;×1 · TMM&nbsp;×1'],
+  ['5', 'Co-first author', 'ECCV&nbsp;×1 · ICML&nbsp;×1 · CVPR&nbsp;×1 · IJCAI&nbsp;×1 · TGRS&nbsp;×1']
 ], 'Check accepted first and co-first author totals and venues separately.');
 assert(!html.includes('{{'), 'Unrendered template placeholder.');
 assert(!/Binqian Xu<\/strong>|xubinq11|xbq_pic|user=8_28/.test(html), 'Template identity remains.');

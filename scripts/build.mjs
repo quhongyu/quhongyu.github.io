@@ -49,10 +49,10 @@ const venueCounts = entries => {
     const venue = paper.venue.match(/<b>(.*?)<\/b>/)[1];
     counts.set(venue, (counts.get(venue) || 0) + 1);
   }
-  return [...counts].map(([venue, count]) => count === 1 ? escape(venue) : `${escape(venue)}&nbsp;×${count}`).join(' · ');
+  return [...counts].map(([venue, count]) => `${escape(venue)}&nbsp;×${count}`).join(' · ');
 };
 const authorCount = (label, entries) => `<li><strong class="author-total">${entries.length}</strong> <span><span class="author-role">${label}</span> <span class="author-venues">${venueCounts(entries)}</span></span></li>`;
-const authorCounts = authorCount('Sole first author', firstAuthor) + authorCount('Co-first author', coFirstAuthor);
+const authorCounts = authorCount('First author', firstAuthor) + authorCount('Co-first author', coFirstAuthor);
 const scholarStats = `<a href="${escape(scholar.url)}" ${external}>Google Scholar citations: ${scholar.citations}</a> <span>(updated <time datetime="${escape(scholar.checkedAt)}">${escape(scholar.checkedAt)}</time>)</span>`;
 const html = template.replace('{{NEWS}}', news).replace('{{FILTERS}}', filters).replace('{{PUBLICATIONS}}', papers).replace('{{SERVICES}}', services).replace('{{SCHOLAR_STATS}}', scholarStats).replace('{{AUTHORSHIP_COUNTS}}', authorCounts).replaceAll('{{PUBLICATION_COUNT}}', selectedPapers.length);
 await writeFile(path.join(root, 'index.html'), html);
