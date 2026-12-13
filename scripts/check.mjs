@@ -37,10 +37,10 @@ for (const image of ['AAAI2027-MACN.png', 'TCSVT2025.png', 'IJCAI2025_YR.png', '
 }
 for (const image of ['RSIPO.png', 'MedJev.png']) {
   const article = articles.find(article => article.includes(`src="Figures/${image}"`));
-  assert(article && article.includes('data-topics="[&quot;MLLM &amp; Agentic Systems&quot;]"'), 'Additional coauthored papers must appear under MLLM & Agentic Systems only.');
+  assert(article && article.includes('data-topics="[&quot;VLM &amp; Agentic Systems&quot;]"'), 'Additional coauthored papers must appear under VLM & Agentic Systems only.');
 }
 const displayedTopics = articles.map(article => JSON.parse(article.match(/data-topics="([^"]*)"/)[1].replaceAll('&quot;', '"').replaceAll('&amp;', '&')));
-const displayTopicNames = ['MLLM & Agentic Systems', 'Video Understanding & Generation', 'Embodied AI', 'Efficient AI'];
+const displayTopicNames = ['VLM & Agentic Systems', 'Video Understanding & Generation', 'Embodied AI', 'Efficient AI'];
 assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [7, 7, 3, 2], 'Publication category memberships changed unexpectedly.');
 assert.equal((html.match(/class="contribution-marker" title="Equal contribution"/g) || []).length, 10, 'Mark both first authors of each co-first-author work.');
 assert.equal((html.match(/class="contribution-marker" title="Project leader"/g) || []).length, 1);

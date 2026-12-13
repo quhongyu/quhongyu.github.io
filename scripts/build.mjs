@@ -13,7 +13,7 @@ const newsDate = date => `${['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul
 const newsList = items => `<ul class="news-list">${items.map(item => `<li><time datetime="${item.date}">[${newsDate(item.date)}]</time><span>${item.text}</span></li>`).join('')}</ul>`;
 const news = `<div class="news-scroll" tabindex="0" role="region" aria-label="News archive, scroll to read earlier updates">${newsList(profile.news)}</div>`;
 const topicLabels = new Map([
-  ['MLLM', 'MLLM & Agentic Systems'],
+  ['MLLM', 'VLM & Agentic Systems'],
   ['Video Understanding (eg. Video LLM, Video Agent)', 'Video Understanding & Generation']
 ]);
 const topics = ['All', ...topicLabels.values(), 'Embodied AI'];
