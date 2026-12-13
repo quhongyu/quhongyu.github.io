@@ -18,10 +18,7 @@
     "year": 2025,
     "image": "ICLR2025.png",
     "url": "https://arxiv.org/pdf/2502.06501",
-    "topics": [
-        "MLLM",
-      "Efficient AI"
-    ]
+    "topics": []
   },
   {
     "title": "OmniGaze: Reward-inspired Generalizable Gaze Estimation in the Wild",
