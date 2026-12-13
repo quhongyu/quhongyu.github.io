@@ -16,8 +16,9 @@ for (const entry of scholar.papers) {
 }
 assert.equal(papers.length, 20, 'Preserve the full publication archive.');
 const topics = ['MLLM', 'Video Understanding (eg. Video LLM, Video Agent)', 'Embodied AI', 'Efficient AI'];
-const filterLabels = [...html.matchAll(/class="filter"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]);
-assert.deepEqual(filterLabels, ['All', ...topics.filter(topic => topic !== 'Efficient AI')], 'Show All, MLLM, Video Understanding, and Embodied AI in the requested order.');
+const filterLabels = [...html.matchAll(/class="filter"[^>]*>([^<]+)<\/button>/g)].map(match => match[1].replaceAll('&amp;', '&'));
+const researchLabels = [...html.matchAll(/<dt>(.*?)<\/dt>/g)].map(match => match[1].replaceAll('&amp;', '&'));
+assert.deepEqual(filterLabels, ['All', ...researchLabels], 'Publication filters must match Research Interests, with All first.');
 assert.equal(new Set(papers.map(paper => paper.title.toLowerCase())).size, papers.length, 'Duplicate publications.');
 assert.equal(papers.filter(paper => paper.status === 'preprint').length, 6);
 const articles = [...html.matchAll(/<article class="paper"[\s\S]*?<\/article>/g)].map(match => match[0]);
@@ -36,10 +37,11 @@ for (const image of ['AAAI2027-MACN.png', 'TCSVT2025.png', 'IJCAI2025_YR.png', '
 }
 for (const image of ['RSIPO.png', 'MedJev.png']) {
   const article = articles.find(article => article.includes(`src="Figures/${image}"`));
-  assert(article && article.includes('data-topics="[&quot;MLLM&quot;]"'), 'Additional coauthored papers must appear under MLLM only.');
+  assert(article && article.includes('data-topics="[&quot;MLLM &amp; Agentic Systems&quot;]"'), 'Additional coauthored papers must appear under MLLM & Agentic Systems only.');
 }
-const displayedTopics = articles.map(article => JSON.parse(article.match(/data-topics="([^"]*)"/)[1].replaceAll('&quot;', '"')));
-assert.deepEqual(topics.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 7, 3, 2], 'Publication category metadata changed unexpectedly.');
+const displayedTopics = articles.map(article => JSON.parse(article.match(/data-topics="([^"]*)"/)[1].replaceAll('&quot;', '"').replaceAll('&amp;', '&')));
+const displayTopicNames = ['MLLM & Agentic Systems', 'Video Understanding & Generation', 'Embodied AI', 'Efficient AI'];
+assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [7, 7, 3, 2], 'Publication category memberships changed unexpectedly.');
 assert.equal((html.match(/class="contribution-marker" title="Equal contribution"/g) || []).length, 10, 'Mark both first authors of each co-first-author work.');
 assert.equal((html.match(/class="contribution-marker" title="Project leader"/g) || []).length, 1);
 assert(html.includes('<span class="contribution-symbol">†</span> Equal contribution'));
