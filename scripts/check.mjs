@@ -17,7 +17,7 @@ for (const entry of scholar.papers) {
 assert.equal(papers.length, 20, 'Preserve the full publication archive.');
 const topics = ['MLLM', 'Video Understanding (eg. Video LLM, Video Agent)', 'Embodied AI', 'Efficient AI'];
 const filterLabels = [...html.matchAll(/class="filter"[^>]*>([^<]+)<\/button>/g)].map(match => match[1]);
-assert.deepEqual(filterLabels, ['All', ...topics], 'All and the four research filters must appear in the requested order.');
+assert.deepEqual(filterLabels, ['All', ...topics.filter(topic => topic !== 'Efficient AI')], 'Show All, MLLM, Video Understanding, and Embodied AI in the requested order.');
 assert.equal(new Set(papers.map(paper => paper.title.toLowerCase())).size, papers.length, 'Duplicate publications.');
 assert.equal(papers.filter(paper => paper.status === 'preprint').length, 6);
 const articles = [...html.matchAll(/<article class="paper"[\s\S]*?<\/article>/g)].map(match => match[0]);
@@ -39,7 +39,7 @@ for (const image of ['RSIPO.png', 'MedJev.png']) {
   assert(article && article.includes('data-topics="[&quot;MLLM&quot;]"'), 'Additional coauthored papers must appear under MLLM only.');
 }
 const displayedTopics = articles.map(article => JSON.parse(article.match(/data-topics="([^"]*)"/)[1].replaceAll('&quot;', '"')));
-assert.deepEqual(topics.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 7, 3, 2], 'Research filter counts are incorrect.');
+assert.deepEqual(topics.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 7, 3, 2], 'Publication category metadata changed unexpectedly.');
 assert.equal((html.match(/class="contribution-marker" title="Equal contribution"/g) || []).length, 10, 'Mark both first authors of each co-first-author work.');
 assert.equal((html.match(/class="contribution-marker" title="Project leader"/g) || []).length, 1);
 assert(html.includes('<span class="contribution-symbol">†</span> Equal contribution'));
