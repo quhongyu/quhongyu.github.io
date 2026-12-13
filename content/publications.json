@@ -27,7 +27,9 @@
     "year": 2025,
     "image": "NeurIPS2025.png",
     "url": "https://arxiv.org/abs/2510.13660",
-    "topics": []
+    "topics": [
+      "Embodied AI"
+    ]
   },
   {
     "title": "MVP-Shot: Multi-Velocity Progressive-Alignment Framework for Few-Shot Action Recognition",
