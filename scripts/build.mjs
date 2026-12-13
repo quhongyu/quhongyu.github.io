@@ -12,7 +12,11 @@ const external = 'target="_blank" rel="noopener noreferrer"';
 const newsDate = date => `${['Jan.', 'Feb.', 'Mar.', 'Apr.', 'May', 'Jun.', 'Jul.', 'Aug.', 'Sep.', 'Oct.', 'Nov.', 'Dec.'][Number(date.slice(5)) - 1]} ${date.slice(0, 4)}`;
 const newsList = items => `<ul class="news-list">${items.map(item => `<li><time datetime="${item.date}">[${newsDate(item.date)}]</time><span>${item.text}</span></li>`).join('')}</ul>`;
 const news = `<div class="news-scroll" tabindex="0" role="region" aria-label="News archive, scroll to read earlier updates">${newsList(profile.news)}</div>`;
-const topics = ['All', 'MLLM', 'Video Understanding (eg. Video LLM, Video Agent)', 'Embodied AI'];
+const topicLabels = new Map([
+  ['MLLM', 'MLLM & Agentic Systems'],
+  ['Video Understanding (eg. Video LLM, Video Agent)', 'Video Understanding & Generation']
+]);
+const topics = ['All', ...topicLabels.values(), 'Embodied AI'];
 const filters = topics.map(topic => `<button class="filter" type="button" data-topic="${escape(topic)}" aria-pressed="${topic === 'All'}">${escape(topic)}</button>`).join('');
 const authorPriority = paper => paper.authors.includes('<b>Hongyu Qu</b><sup>†</sup>') ? 1 : paper.authors.startsWith('<b>Hongyu Qu</b>') ? 0 : 2;
 const isLeadContribution = paper => authorPriority(paper) < 2 || paper.projectRole === 'Project Leader';
@@ -24,7 +28,7 @@ const papers = [...selectedPapers].sort((a, b) => publicationPriority(a) - publi
   const links = paper.url ? `<a href="${escape(paper.url)}" ${external} aria-label="Paper: ${escape(paper.title)}">[Paper]</a>` : '<span class="paper-pending">Paper link to be updated</span>';
   const contributionAuthors = paper.authors.replaceAll('<sup>†</sup>', '<sup class="contribution-marker" title="Equal contribution">†</sup>');
   const authors = paper.projectRole === 'Project Leader' ? contributionAuthors.replace('<b>Hongyu Qu</b>', '<b>Hongyu Qu</b><sup class="contribution-marker" title="Project leader">‡</sup>') : contributionAuthors;
-  const displayTopics = isLeadContribution(paper) ? paper.topics : ['MLLM'];
+  const displayTopics = (isLeadContribution(paper) ? paper.topics : ['MLLM']).map(topic => topicLabels.get(topic) || topic);
   const highlight = paper.esiHighlyCited ? '<span class="paper-highlight">ESI Highly Cited Paper</span>' : '';
   const citation = citationRecords.get(normalizeTitle(paper.title));
   const citationLink = citation && Number.isInteger(citation.citations) ? `<a class="paper-citations" href="${escape(citation.url)}" ${external} title="Google Scholar citations · Updated ${escape(citation.checkedAt)}" aria-label="${citation.citations} Google Scholar citations for ${escape(paper.title)}">Cited by <b>${citation.citations}</b></a>` : `<a class="paper-citations citation-pending" href="https://scholar.google.com/scholar?q=${escape(encodeURIComponent('"' + paper.title + '"'))}" ${external} title="View citations on Google Scholar; count not yet available">Citations ↗</a>`;
