@@ -12,7 +12,7 @@
   <meta property="og:description" content="Ph.D. candidate at NJUST · Visiting Ph.D. student at NUS · MLLMs and Agentic Systems · Video Understanding and Generation · Embodied AI · Efficient AI">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css?v=20261213">
+  <link rel="stylesheet" href="assets/style.css?v=20261213-2">
   <script src="assets/main.js" defer></script>
 </head>
 <body>
@@ -60,7 +60,18 @@
     <section id="news" class="section" aria-labelledby="news-title"><h2 id="news-title"><span class="section-symbol" aria-hidden="true">🔥</span>News</h2>{{NEWS}}</section>
     <section id="selected-publications" class="section" aria-labelledby="publications-title">
       <div class="section-heading"><h2 id="publications-title"><span class="section-symbol" aria-hidden="true">📝</span>Selected Publications</h2><a class="full-list" href="https://scholar.google.com/citations?user=X6-IzF4AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Full list</a></div>
-      <p class="author-note"><span class="contribution-symbol">†</span> Equal contribution · <span class="contribution-symbol">‡</span> Project leader · arXiv entries are preprints · {{RESEARCH_STATS}}</p>
+      <div class="publication-summary">
+        <div class="summary-heading">
+          <h3>Accepted papers</h3>
+          <span class="scholar-stats">{{SCHOLAR_STATS}}</span>
+        </div>
+        <ul class="authorship-counts">{{AUTHORSHIP_COUNTS}}</ul>
+        <p class="author-note">
+          <span><span class="contribution-symbol">†</span> Equal contribution</span>
+          <span><span class="contribution-symbol">‡</span> Project leader</span>
+          <span>arXiv preprints are excluded from both counts.</span>
+        </p>
+      </div>
       <div class="filters" role="group" aria-label="Filter publications by research area">{{FILTERS}}</div>
       <p class="filter-count" role="status" aria-live="polite">Showing {{PUBLICATION_COUNT}} of {{PUBLICATION_COUNT}} publications</p>
       <div class="paper-list">{{PUBLICATIONS}}</div>

@@ -27,9 +27,13 @@ const papers = [...selectedPapers].sort((a, b) => publicationPriority(a) - publi
   const title = paper.url ? `<a href="${escape(paper.url)}" ${external}>${escape(paper.title)}</a>` : escape(paper.title);
   const links = paper.url ? `<a href="${escape(paper.url)}" ${external} aria-label="Paper: ${escape(paper.title)}">[Paper]</a>` : '<span class="paper-pending">Paper link to be updated</span>';
   const contributionAuthors = paper.authors.replaceAll('<sup>†</sup>', '<sup class="contribution-marker" title="Equal contribution">†</sup>');
-  const authors = paper.projectRole === 'Project Leader' ? contributionAuthors.replace('<b>Hongyu Qu</b>', '<b>Hongyu Qu</b><sup class="contribution-marker" title="Project leader">‡</sup>') : contributionAuthors;
+  const isProjectLeader = paper.projectRole === 'Project Leader';
+  const authors = isProjectLeader ? contributionAuthors.replace('<b>Hongyu Qu</b>', '<b>Hongyu Qu</b><sup class="contribution-marker" title="Project leader">‡</sup>') : contributionAuthors;
   const displayTopics = (isLeadContribution(paper) ? paper.topics : ['MLLM']).map(topic => topicLabels.get(topic) || topic);
-  const highlight = paper.esiHighlyCited ? '<span class="paper-highlight">ESI Highly Cited Paper</span>' : '';
+  const highlight = [
+    paper.esiHighlyCited ? '<span class="paper-highlight">ESI Highly Cited Paper</span>' : '',
+    isProjectLeader ? '<span class="project-leader" title="Hongyu Qu led this project"><span aria-hidden="true">‡</span> Project leader</span>' : ''
+  ].join('');
   const citation = citationRecords.get(normalizeTitle(paper.title));
   const citationLink = citation && Number.isInteger(citation.citations) ? `<a class="paper-citations" href="${escape(citation.url)}" ${external} title="Google Scholar citations · Updated ${escape(citation.checkedAt)}" aria-label="${citation.citations} Google Scholar citations for ${escape(paper.title)}">Cited by <b>${citation.citations}</b></a>` : `<a class="paper-citations citation-pending" href="https://scholar.google.com/scholar?q=${escape(encodeURIComponent('"' + paper.title + '"'))}" ${external} title="View citations on Google Scholar; count not yet available">Citations ↗</a>`;
   return `<article class="paper" data-topics="${escape(JSON.stringify(displayTopics))}"><figure class="paper-image"><span class="badge${paper.status === 'preprint' ? ' badge-preprint' : ''}">${escape(venue)} ${paper.year}</span><img src="Figures/${escape(paper.image)}" alt="Overview of ${escape(paper.title)}" width="460" height="286" loading="lazy"></figure><div class="paper-text"><h3>${title}</h3><p class="authors">${authors}</p><p class="venue">${paper.venue}</p><div class="paper-links">${highlight}${links}${paper.code ? `<a href="${escape(paper.code)}" ${external}>[Code]</a>` : ''}${citationLink}</div></div></article>`;
@@ -45,10 +49,12 @@ const venueCounts = entries => {
     const venue = paper.venue.match(/<b>(.*?)<\/b>/)[1];
     counts.set(venue, (counts.get(venue) || 0) + 1);
   }
-  return [...counts].map(([venue, count]) => `${count} ${escape(venue)}`).join(', ');
+  return [...counts].map(([venue, count]) => count === 1 ? escape(venue) : `${escape(venue)}&nbsp;×${count}`).join(' · ');
 };
-const stats = `<a href="${escape(scholar.url)}" ${external}>Google Scholar citations: ${scholar.citations}</a> (updated <time datetime="${escape(scholar.checkedAt)}">${escape(scholar.checkedAt)}</time>) · Accepted: ${firstAuthor.length} first-author (${venueCounts(firstAuthor)}) / ${coFirstAuthor.length} co-first-author (${venueCounts(coFirstAuthor)}) (excluding preprints).`;
-const html = template.replace('{{NEWS}}', news).replace('{{FILTERS}}', filters).replace('{{PUBLICATIONS}}', papers).replace('{{SERVICES}}', services).replace('{{RESEARCH_STATS}}', stats).replaceAll('{{PUBLICATION_COUNT}}', selectedPapers.length);
+const authorCount = (label, entries) => `<li><strong class="author-total">${entries.length}</strong> <span><span class="author-role">${label}</span> <span class="author-venues">${venueCounts(entries)}</span></span></li>`;
+const authorCounts = authorCount('Sole first author', firstAuthor) + authorCount('Co-first author', coFirstAuthor);
+const scholarStats = `<a href="${escape(scholar.url)}" ${external}>Google Scholar citations: ${scholar.citations}</a> <span>(updated <time datetime="${escape(scholar.checkedAt)}">${escape(scholar.checkedAt)}</time>)</span>`;
+const html = template.replace('{{NEWS}}', news).replace('{{FILTERS}}', filters).replace('{{PUBLICATIONS}}', papers).replace('{{SERVICES}}', services).replace('{{SCHOLAR_STATS}}', scholarStats).replace('{{AUTHORSHIP_COUNTS}}', authorCounts).replaceAll('{{PUBLICATION_COUNT}}', selectedPapers.length);
 await writeFile(path.join(root, 'index.html'), html);
 await mkdir(path.join(root, 'dist'), { recursive: true });
 await writeFile(path.join(root, 'dist/index.html'), html);
