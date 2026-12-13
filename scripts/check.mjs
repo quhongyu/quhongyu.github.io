@@ -42,8 +42,10 @@ for (const image of ['RSIPO.png', 'MedJev.png']) {
 const displayedTopics = articles.map(article => JSON.parse(article.match(/data-topics="([^"]*)"/)[1].replaceAll('&quot;', '"').replaceAll('&amp;', '&')));
 const clusPro = articles.findIndex(article => article.includes('https://arxiv.org/pdf/2502.06501'));
 assert.deepEqual(displayedTopics[clusPro], [], 'ClusPro must appear in All only.');
+const omniGaze = articles.findIndex(article => article.includes('https://arxiv.org/abs/2510.13660'));
+assert.deepEqual(displayedTopics[omniGaze], ['Embodied AI'], 'OmniGaze belongs to All and Embodied AI.');
 const displayTopicNames = ['MLLM & Agentic Systems', 'Video Understanding & Generation', 'Embodied AI', 'Efficient AI'];
-assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 7, 3, 1], 'Publication category memberships changed unexpectedly.');
+assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 7, 4, 1], 'Publication category memberships changed unexpectedly.');
 assert.equal((html.match(/class="contribution-marker" title="Equal contribution"/g) || []).length, 10, 'Mark both first authors of each co-first-author work.');
 assert.equal((html.match(/class="contribution-marker" title="Project leader"/g) || []).length, 1);
 const leaderPapers = articles.filter(article => article.includes('class="project-leader"'));
