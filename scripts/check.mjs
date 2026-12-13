@@ -42,15 +42,28 @@ for (const image of ['RSIPO.png', 'MedJev.png']) {
 const displayedTopics = articles.map(article => JSON.parse(article.match(/data-topics="([^"]*)"/)[1].replaceAll('&quot;', '"').replaceAll('&amp;', '&')));
 const clusPro = articles.findIndex(article => article.includes('https://arxiv.org/pdf/2502.06501'));
 assert.deepEqual(displayedTopics[clusPro], [], 'ClusPro must appear in All only.');
+const omniGaze = articles.findIndex(article => article.includes('https://arxiv.org/abs/2510.13660'));
+assert.deepEqual(displayedTopics[omniGaze], ['Embodied AI'], 'OmniGaze belongs to All and Embodied AI.');
 const displayTopicNames = ['MLLM & Agentic Systems', 'Video Understanding & Generation', 'Embodied AI', 'Efficient AI'];
-assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 7, 3, 1], 'Publication category memberships changed unexpectedly.');
+assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 7, 4, 1], 'Publication category memberships changed unexpectedly.');
 assert.equal((html.match(/class="contribution-marker" title="Equal contribution"/g) || []).length, 10, 'Mark both first authors of each co-first-author work.');
 assert.equal((html.match(/class="contribution-marker" title="Project leader"/g) || []).length, 1);
+const leaderPapers = articles.filter(article => article.includes('class="project-leader"'));
+assert.equal(leaderPapers.length, 1, 'Only HiFOR should have a project leader badge.');
+assert(leaderPapers[0].includes('src="Figures/HiFOR.png"') && leaderPapers[0].includes('<b>Hongyu Qu</b><sup class="contribution-marker" title="Project leader">‡</sup>'));
+assert(leaderPapers[0].includes('‡</span> Project leader</span>'), 'Show the project leader label on HiFOR.');
 assert(html.includes('<span class="contribution-symbol">†</span> Equal contribution'));
 assert(html.includes('<span class="contribution-symbol">‡</span> Project leader'));
 assert.equal((html.match(/class="paper-highlight"/g) || []).length, 1);
 assert(articles.find(article => article.includes('src="Figures/TPAMI2026.png"')).includes('ESI Highly Cited Paper'), 'Highlight the specified TPAMI paper.');
-assert(html.includes('Accepted: 4 first-author') && html.includes('/ 5 co-first-author'), 'Accepted authorship totals changed.');
+const summary = html.match(/<div class="publication-summary">([\s\S]*?)<div class="filters"/)?.[1];
+assert(summary && summary.includes('Accepted papers') && summary.includes('arXiv preprints are excluded'));
+assert(summary.includes(`Google Scholar citations: ${scholar.citations}`) && summary.includes(`datetime="${scholar.checkedAt}"`));
+const totals = [...summary.matchAll(/class="author-total">(\d+)<\/strong>.*?class="author-role">([^<]+)<\/span>.*?class="author-venues">([^<]+)<\/span>/g)];
+assert.deepEqual(totals.map(match => match.slice(1)), [
+  ['4', 'Sole first author', 'TPAMI · ICLR · NeurIPS · TMM'],
+  ['5', 'Co-first author', 'ECCV · ICML · CVPR · IJCAI · TGRS']
+], 'Check accepted first and co-first author totals and venues separately.');
 assert(!html.includes('{{'), 'Unrendered template placeholder.');
 assert(!/Binqian Xu<\/strong>|xubinq11|xbq_pic|user=8_28/.test(html), 'Template identity remains.');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
