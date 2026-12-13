@@ -20,16 +20,18 @@ const topics = ['All', ...topicLabels.values(), 'Embodied AI'];
 const filters = topics.map(topic => `<button class="filter" type="button" data-topic="${escape(topic)}" aria-pressed="${topic === 'All'}">${escape(topic)}</button>`).join('');
 const authorPriority = paper => paper.authors.includes('<b>Hongyu Qu</b><sup>†</sup>') ? 1 : paper.authors.startsWith('<b>Hongyu Qu</b>') ? 0 : 2;
 const isLeadContribution = paper => authorPriority(paper) < 2 || paper.projectRole === 'Project Leader';
-const selectedPapers = data.filter(paper => isLeadContribution(paper) || paper.topics.includes('MLLM'));
+const showInListedTopics = paper => isLeadContribution(paper) || paper.selected === true;
+const selectedPapers = data.filter(paper => showInListedTopics(paper) || paper.topics.includes('MLLM'));
 const publicationPriority = paper => authorPriority(paper) === 2 ? 3 : paper.status === 'preprint' ? 2 : authorPriority(paper);
 const papers = [...selectedPapers].sort((a, b) => publicationPriority(a) - publicationPriority(b) || b.year - a.year).map(paper => {
   const venue = paper.venue.match(/<b>(.*?)<\/b>/)[1];
-  const title = paper.url ? `<a href="${escape(paper.url)}" ${external}>${escape(paper.title)}</a>` : escape(paper.title);
+  const titleUrl = paper.titleUrl ?? paper.url;
+  const title = titleUrl ? `<a href="${escape(titleUrl)}" ${external}>${escape(paper.title)}</a>` : escape(paper.title);
   const links = paper.url ? `<a href="${escape(paper.url)}" ${external} aria-label="Paper: ${escape(paper.title)}">[Paper]</a>` : '<span class="paper-pending">Paper link to be updated</span>';
   const contributionAuthors = paper.authors.replaceAll('<sup>†</sup>', '<sup class="contribution-marker" title="Equal contribution">†</sup>');
   const isProjectLeader = paper.projectRole === 'Project Leader';
   const authors = isProjectLeader ? contributionAuthors.replace('<b>Hongyu Qu</b>', '<b>Hongyu Qu</b><sup class="contribution-marker" title="Project leader">‡</sup>') : contributionAuthors;
-  const displayTopics = (isLeadContribution(paper) ? paper.topics : ['MLLM']).map(topic => topicLabels.get(topic) || topic);
+  const displayTopics = (showInListedTopics(paper) ? paper.topics : ['MLLM']).map(topic => topicLabels.get(topic) || topic);
   const highlight = [
     paper.esiHighlyCited ? '<span class="paper-highlight">ESI Highly Cited Paper</span>' : '',
     isProjectLeader ? '<span class="project-leader" title="Hongyu Qu led this project"><span aria-hidden="true">‡</span> Project leader</span>' : ''

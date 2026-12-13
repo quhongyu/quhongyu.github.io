@@ -25,7 +25,7 @@ Preview at http://127.0.0.1:4173. After editing, commit the regenerated `index.h
 
 GitHub Pages serves the `main` branch root. The tracked `.nojekyll` file keeps the site buildless; no Ruby, Jekyll or npm dependencies are needed. Displaying the saved citation snapshot needs no API key; automatic cloud updates use a private repository secret.
 
-The page selects first-author, co-first-author and Project Leader contributions. Other MLLM collaborations are also retained, appearing under MLLM and All. The full publication records remain in `content/publications.json`.
+The page selects first-author, co-first-author and Project Leader contributions. Set `selected: true` to include a collaboration in All and its listed topics without changing authorship. Other MLLM collaborations appear under MLLM and All. An optional `titleUrl` links the title to a separate record while `url` remains the paper link. The full publication records remain in `content/publications.json`.
 
 Publications are ordered as accepted first-author papers, accepted co-first-author papers, first-author arXiv papers, then other retained coauthored work, with newer years first within each group. Empty `topics` arrays keep selected papers visible only under All. Set `esiHighlyCited: true` to add the ESI Highly Cited Paper label.
 

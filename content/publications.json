@@ -108,17 +108,19 @@
     "topics": []
   },
   {
-    "title": "Locality-aware cross-modal correspondence learning for dense audio-visual events localization",
+    "title": "Locality-aware cross-modal correspondence learning for dense audio-visual events detection",
+    "selected": true,
     "authors": "Ling Xing, <b>Hongyu Qu</b>, Rui Yan, Xiangbo Shu, Jinhui Tang",
     "venue": "IEEE Transactions on Circuits and Systems for Video Technology (<b>TCSVT</b>), 2025.",
     "year": 2025,
     "image": "TCSVT2025.png",
-    "url": "https://arxiv.org/abs/2409.07967",
+    "titleUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=X6-IzF4AAAAJ&sortby=pubdate&citation_for_view=X6-IzF4AAAAJ:BqipwSGYUEgC",
+    "url": "https://doi.org/10.1109/TCSVT.2025.3629609",
     "topics": [
       "Video Understanding (eg. Video LLM, Video Agent)"
     ],
     "scholarAliases": [
-      "Locality-aware cross-modal correspondence learning for dense audio-visual events detection"
+      "Locality-aware cross-modal correspondence learning for dense audio-visual events localization"
     ]
   },
   {
