@@ -14,7 +14,7 @@ const newsList = items => `<ul class="news-list">${items.map(item => `<li><time 
 const news = `<div class="news-scroll" tabindex="0" role="region" aria-label="News archive, scroll to read earlier updates">${newsList(profile.news)}</div>`;
 const topicLabels = new Map([
   ['MLLM', 'MLLM & Agentic Systems'],
-  ['Video Understanding (eg. Video LLM, Video Agent)', 'Video Understanding & Generation']
+  ['Video Understanding (eg. Video LLM, Video Agent)', 'Multimodal Understanding & Generation']
 ]);
 const topics = ['All', ...topicLabels.values(), 'Embodied AI'];
 const filters = topics.map(topic => `<button class="filter" type="button" data-topic="${escape(topic)}" aria-pressed="${topic === 'All'}">${escape(topic)}</button>`).join('');
