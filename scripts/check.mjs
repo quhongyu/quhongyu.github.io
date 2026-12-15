@@ -14,15 +14,15 @@ for (const entry of scholar.papers) {
   assert(entry.citationId.startsWith('X6-IzF4AAAAJ:'));
   assert(/^\d{4}-\d{2}-\d{2}$/.test(entry.checkedAt));
 }
-assert.equal(papers.length, 20, 'Preserve the full publication archive.');
+assert.equal(papers.length, 21, 'Preserve the full publication archive.');
 const topics = ['MLLM', 'Video Understanding (eg. Video LLM, Video Agent)', 'Embodied AI', 'Efficient AI'];
 const filterLabels = [...html.matchAll(/class="filter"[^>]*>([^<]+)<\/button>/g)].map(match => match[1].replaceAll('&amp;', '&'));
 const researchLabels = [...html.matchAll(/<dt>(.*?)<\/dt>/g)].map(match => match[1].replaceAll('&amp;', '&'));
 assert.deepEqual(filterLabels, ['All', ...researchLabels], 'Publication filters must match Research Interests, with All first.');
 assert.equal(new Set(papers.map(paper => paper.title.toLowerCase())).size, papers.length, 'Duplicate publications.');
-assert.equal(papers.filter(paper => paper.status === 'preprint').length, 6);
+assert.equal(papers.filter(paper => paper.status === 'preprint').length, 7);
 const articles = [...html.matchAll(/<article class="paper"[\s\S]*?<\/article>/g)].map(match => match[0]);
-assert.equal(articles.length, 16, 'Show lead contributions, selected collaborations and additional MLLM papers.');
+assert.equal(articles.length, 17, 'Show lead contributions, selected collaborations and additional MLLM papers.');
 for (const article of articles) {
   const paper = papers.find(paper => article.includes(`src="Figures/${paper.image}"`));
   const citation = scholar.papers.find(entry => normalizeTitle(entry.title) === normalizeTitle(paper.title));
@@ -49,14 +49,19 @@ assert.deepEqual(displayedTopics[locality], ['Video Understanding & Generation']
 const localityRecord = scholar.papers.find(entry => entry.citationId === 'X6-IzF4AAAAJ:BqipwSGYUEgC');
 assert(localityRecord && articles[locality].includes(localityRecord.title) && articles[locality].includes(localityRecord.citationId), 'Keep the TCSVT paper linked to the correct Scholar record.');
 assert(!articles[locality].includes('contribution-marker'), 'The TCSVT paper is a regular collaboration.');
+const horizonPrune = articles.findIndex(article => article.includes('https://arxiv.org/pdf/2612.21026'));
+assert.deepEqual(displayedTopics[horizonPrune], ['Embodied AI'], 'HorizonPrune belongs to All and Embodied AI only.');
 const displayTopicNames = ['MLLM & Agentic Systems', 'Video Understanding & Generation', 'Embodied AI', 'Efficient AI'];
-assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 8, 4, 1], 'Publication category memberships changed unexpectedly.');
+assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 8, 5, 1], 'Publication category memberships changed unexpectedly.');
 assert.equal((html.match(/class="contribution-marker" title="Equal contribution"/g) || []).length, 10, 'Mark both first authors of each co-first-author work.');
-assert.equal((html.match(/class="contribution-marker" title="Project leader"/g) || []).length, 1);
-const leaderPapers = articles.filter(article => article.includes('class="project-leader"'));
-assert.equal(leaderPapers.length, 1, 'Only HiFOR should have a project leader badge.');
-assert(leaderPapers[0].includes('src="Figures/HiFOR.png"') && leaderPapers[0].includes('<b>Hongyu Qu</b><sup class="contribution-marker" title="Project leader">‡</sup>'));
-assert(leaderPapers[0].includes('‡</span> Project leader</span>'), 'Show the project leader label on HiFOR.');
+const leaderImages = ['HiFOR.png', 'HorizonPrune.png'];
+assert.equal((html.match(/class="contribution-marker" title="Project leader"/g) || []).length, leaderImages.length);
+assert.equal((html.match(/class="project-leader"/g) || []).length, leaderImages.length);
+for (const image of leaderImages) {
+  const article = articles.find(article => article.includes(`src="Figures/${image}"`));
+  assert(article?.includes('<b>Hongyu Qu</b><sup class="contribution-marker" title="Project leader">‡</sup>'), `Missing project leader marker on ${image}.`);
+  assert(article.includes('class="project-leader"') && article.includes('‡</span> Project leader</span>'), `Missing project leader badge on ${image}.`);
+}
 assert(html.includes('<span class="contribution-symbol">†</span> Equal contribution'));
 assert(html.includes('<span class="contribution-symbol">‡</span> Project leader'));
 assert.equal((html.match(/class="paper-highlight"/g) || []).length, 1);

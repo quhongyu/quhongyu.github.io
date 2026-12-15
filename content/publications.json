@@ -187,6 +187,20 @@
     "status": "preprint"
   },
   {
+    "title": "One Set, Every Step: Horizon-Resolved Token Pruning for Vision-Language-Action Models",
+    "authors": "Jing Li, <b>Hongyu Qu</b>, Rongxing Ding, Xudong Wang, Lu Jin, Xiangbo Shu, Jinhui Tang",
+    "year": 2026,
+    "arxiv": "2612.21026",
+    "image": "HorizonPrune.png",
+    "topics": [
+      "Embodied AI"
+    ],
+    "venue": "<b>arXiv</b> preprint arXiv:2612.21026, 2026.",
+    "url": "https://arxiv.org/pdf/2612.21026",
+    "status": "preprint",
+    "projectRole": "Project Leader"
+  },
+  {
     "title": "RSIPO: Recursive Self-Improving Policy Optimization for Agentic Reinforcement Learning via Skill-Policy Co-Evolution",
     "authors": "Fan Zhang, Hao Wu, Jinyang Wu, <b>Hongyu Qu</b>, Zheng Lian, Xiao Luo, Yefeng Zheng, Bo Zhang, Haoxuan Li, Pheng-Ann Heng",
     "year": 2026,
