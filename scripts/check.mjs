@@ -45,13 +45,13 @@ assert.deepEqual(displayedTopics[clusPro], [], 'ClusPro must appear in All only.
 const omniGaze = articles.findIndex(article => article.includes('https://arxiv.org/abs/2510.13660'));
 assert.deepEqual(displayedTopics[omniGaze], ['Embodied AI'], 'OmniGaze belongs to All and Embodied AI.');
 const locality = articles.findIndex(article => article.includes('src="Figures/TCSVT2025.png"'));
-assert.deepEqual(displayedTopics[locality], ['Video Understanding & Generation'], 'The TCSVT collaboration belongs to All and Video Understanding & Generation.');
+assert.deepEqual(displayedTopics[locality], ['Multimodal Understanding & Generation'], 'The TCSVT collaboration belongs to All and Multimodal Understanding & Generation.');
 const localityRecord = scholar.papers.find(entry => entry.citationId === 'X6-IzF4AAAAJ:BqipwSGYUEgC');
 assert(localityRecord && articles[locality].includes(localityRecord.title) && articles[locality].includes(localityRecord.citationId), 'Keep the TCSVT paper linked to the correct Scholar record.');
 assert(!articles[locality].includes('contribution-marker'), 'The TCSVT paper is a regular collaboration.');
 const horizonPrune = articles.findIndex(article => article.includes('https://arxiv.org/pdf/2612.21026'));
 assert.deepEqual(displayedTopics[horizonPrune], ['Embodied AI'], 'HorizonPrune belongs to All and Embodied AI only.');
-const displayTopicNames = ['MLLM & Agentic Systems', 'Video Understanding & Generation', 'Embodied AI', 'Efficient AI'];
+const displayTopicNames = ['MLLM & Agentic Systems', 'Multimodal Understanding & Generation', 'Embodied AI', 'Efficient AI'];
 assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 8, 5, 1], 'Publication category memberships changed unexpectedly.');
 assert.equal((html.match(/class="contribution-marker" title="Equal contribution"/g) || []).length, 10, 'Mark both first authors of each co-first-author work.');
 const leaderImages = ['HiFOR.png', 'HorizonPrune.png'];
