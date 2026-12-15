@@ -1,12 +1,12 @@
 {
-  "citations": 541,
+  "citations": 548,
   "checkedAt": "2026-12-15",
   "url": "https://scholar.google.com/citations?user=X6-IzF4AAAAJ&hl=en",
   "papers": [
     {
       "title": "Spatio-temporal Decoupled Knowledge Compensator for Few-Shot Action Recognition",
       "citationId": "X6-IzF4AAAAJ:HDshCWvjkbEC",
-      "citations": 54,
+      "citations": 56,
       "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14815559506885022568",
       "checkedAt": "2026-12-15"
     },
@@ -27,7 +27,7 @@
     {
       "title": "MVP-Shot: Multi-Velocity Progressive-Alignment Framework for Few-Shot Action Recognition",
       "citationId": "X6-IzF4AAAAJ:eQOLeE2rZwMC",
-      "citations": 122,
+      "citations": 124,
       "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17066117966075332513",
       "checkedAt": "2026-12-15"
     },
@@ -55,7 +55,7 @@
     {
       "title": "DTS-TPT: Dual Temporal-Sync Test-time Prompt Tuning for Zero-shot Activity Recognition",
       "citationId": "X6-IzF4AAAAJ:ZeXyd9-uunAC",
-      "citations": 11,
+      "citations": 12,
       "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11612994586888281072",
       "checkedAt": "2026-12-15"
     },
@@ -69,7 +69,7 @@
     {
       "title": "Locality-aware cross-modal correspondence learning for dense audio-visual events detection",
       "citationId": "X6-IzF4AAAAJ:BqipwSGYUEgC",
-      "citations": 91,
+      "citations": 92,
       "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=3797347105368196609,5257285521984498124",
       "checkedAt": "2026-12-15"
     },
@@ -97,7 +97,7 @@
     {
       "title": "Dual Latent Memory in Vision-Language-Action Models for Robotic Manipulation",
       "citationId": "X6-IzF4AAAAJ:RYcK_YlVTxYC",
-      "citations": 13,
+      "citations": 14,
       "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10535579070808989680",
       "checkedAt": "2026-12-15"
     },
