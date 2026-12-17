@@ -14,15 +14,15 @@ for (const entry of scholar.papers) {
   assert(entry.citationId.startsWith('X6-IzF4AAAAJ:'));
   assert(/^\d{4}-\d{2}-\d{2}$/.test(entry.checkedAt));
 }
-assert.equal(papers.length, 21, 'Preserve the full publication archive.');
+assert.equal(papers.length, 22, 'Preserve the full publication archive.');
 const topics = ['MLLM', 'Video Understanding (eg. Video LLM, Video Agent)', 'Embodied AI', 'Efficient AI'];
 const filterLabels = [...html.matchAll(/class="filter"[^>]*>([^<]+)<\/button>/g)].map(match => match[1].replaceAll('&amp;', '&'));
 const researchLabels = [...html.matchAll(/<dt>(.*?)<\/dt>/g)].map(match => match[1].replaceAll('&amp;', '&'));
 assert.deepEqual(filterLabels, ['All', ...researchLabels], 'Publication filters must match Research Interests, with All first.');
 assert.equal(new Set(papers.map(paper => paper.title.toLowerCase())).size, papers.length, 'Duplicate publications.');
-assert.equal(papers.filter(paper => paper.status === 'preprint').length, 7);
+assert.equal(papers.filter(paper => paper.status === 'preprint').length, 6);
 const articles = [...html.matchAll(/<article class="paper"[\s\S]*?<\/article>/g)].map(match => match[0]);
-assert.equal(articles.length, 17, 'Show lead contributions, selected collaborations and additional MLLM papers.');
+assert.equal(articles.length, 18, 'Show lead contributions, selected collaborations and additional MLLM papers.');
 for (const article of articles) {
   const paper = papers.find(paper => article.includes(`src="Figures/${paper.image}"`));
   const citation = scholar.papers.find(entry => normalizeTitle(entry.title) === normalizeTitle(paper.title));
@@ -40,6 +40,13 @@ for (const image of ['RSIPO.png', 'MedJev.png']) {
   assert(article && article.includes('data-topics="[&quot;MLLM &amp; Agentic Systems&quot;]"'), 'RSIPO and MedJev must appear under MLLM & Agentic Systems only.');
 }
 const displayedTopics = articles.map(article => JSON.parse(article.match(/data-topics="([^"]*)"/)[1].replaceAll('&quot;', '"').replaceAll('&amp;', '&')));
+const iclr2027 = articles.filter(article => article.includes('class="badge">ICLR 2027</span>'));
+assert.equal(iclr2027.length, 2, 'Show both accepted ICLR 2027 papers.');
+assert(articles[0] === iclr2027[0] && articles[0].includes('Beyond Retrieval:') && articles[0].includes('Guo-Sen Xie'), 'List the ICLR 2027 first-author paper first with the conference author list.');
+assert(iclr2027[1].includes('What Still Matters:') && iclr2027[1].includes('Langming Liu, <b>Hongyu Qu</b>, Yujin Yuan'), 'Show the ICLR 2027 collaboration with the correct author order.');
+assert.deepEqual(displayedTopics[0], ['Multimodal Understanding & Generation', 'MLLM & Agentic Systems']);
+assert.deepEqual(displayedTopics[articles.indexOf(iclr2027[1])], ['MLLM & Agentic Systems']);
+assert(html.includes('Two papers have been accepted at <strong>ICLR 2027</strong>'), 'Missing ICLR 2027 news.');
 const clusPro = articles.findIndex(article => article.includes('https://arxiv.org/pdf/2502.06501'));
 assert.deepEqual(displayedTopics[clusPro], [], 'ClusPro must appear in All only.');
 const omniGaze = articles.findIndex(article => article.includes('https://arxiv.org/abs/2510.13660'));
@@ -52,7 +59,7 @@ assert(!articles[locality].includes('contribution-marker'), 'The TCSVT paper is 
 const horizonPrune = articles.findIndex(article => article.includes('https://arxiv.org/pdf/2612.21026'));
 assert.deepEqual(displayedTopics[horizonPrune], ['Embodied AI'], 'HorizonPrune belongs to All and Embodied AI only.');
 const displayTopicNames = ['MLLM & Agentic Systems', 'Multimodal Understanding & Generation', 'Embodied AI', 'Efficient AI'];
-assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [6, 8, 5, 1], 'Publication category memberships changed unexpectedly.');
+assert.deepEqual(displayTopicNames.map(topic => displayedTopics.filter(values => values.includes(topic)).length), [7, 8, 5, 1], 'Publication category memberships changed unexpectedly.');
 assert.equal((html.match(/class="contribution-marker" title="Equal contribution"/g) || []).length, 10, 'Mark both first authors of each co-first-author work.');
 const leaderImages = ['HiFOR.png', 'HorizonPrune.png'];
 assert.equal((html.match(/class="contribution-marker" title="Project leader"/g) || []).length, leaderImages.length);
@@ -71,7 +78,7 @@ assert(summary && summary.includes('Accepted papers') && summary.includes('arXiv
 assert(summary.includes(`Google Scholar citations: ${scholar.citations}`) && summary.includes(`datetime="${scholar.checkedAt}"`));
 const totals = [...summary.matchAll(/class="author-total">(\d+)<\/strong>.*?class="author-role">([^<]+)<\/span>.*?class="author-venues">([^<]+)<\/span>/g)];
 assert.deepEqual(totals.map(match => match.slice(1)), [
-  ['4', 'First author', 'TPAMI&nbsp;×1 · ICLR&nbsp;×1 · NeurIPS&nbsp;×1 · TMM&nbsp;×1'],
+  ['5', 'First author', 'TPAMI&nbsp;×1 · ICLR&nbsp;×2 · NeurIPS&nbsp;×1 · TMM&nbsp;×1'],
   ['5', 'Co-first author', 'ECCV&nbsp;×1 · ICML&nbsp;×1 · CVPR&nbsp;×1 · IJCAI&nbsp;×1 · TGRS&nbsp;×1']
 ], 'Check accepted first and co-first author totals and venues separately.');
 assert(!html.includes('{{'), 'Unrendered template placeholder.');
