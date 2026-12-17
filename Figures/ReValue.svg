@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="460" height="286" viewBox="0 0 460 286" role="img" aria-labelledby="title desc">
+  <title id="title">ReValue context compression</title>
+  <desc id="desc">A schematic of six context segments. Two complementary segments keep their token representations while four are compressed.</desc>
+  <defs>
+    <g id="segment">
+      <rect width="60" height="40" rx="6" fill="currentColor"/>
+      <path d="M11 11h38M11 20h38M11 29h23" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <rect id="compact" width="16" height="40" rx="5" fill="#849ab5"/>
+  </defs>
+  <g font-family="Arial, sans-serif" text-anchor="middle" font-weight="bold" fill="#203959">
+    <text x="230" y="33" font-size="25">Long context</text>
+    <g fill="#e0e8f2">
+      <path d="M25 84h60l44 118h-16zM165 84h60v118h-16zM235 84h60l-44 118h-16zM375 84h60l-88 118h-16z"/>
+    </g>
+    <path d="M95 84h60l44 118h-60zM305 84h60l-44 118h-60z" fill="#bce8e3"/>
+    <g color="#849ab5">
+      <use xlink:href="#segment" x="25" y="46"/>
+      <use xlink:href="#segment" x="95" y="46" color="#107f79"/>
+      <use xlink:href="#segment" x="165" y="46"/>
+      <use xlink:href="#segment" x="235" y="46"/>
+      <use xlink:href="#segment" x="305" y="46" color="#107f79"/>
+      <use xlink:href="#segment" x="375" y="46"/>
+    </g>
+    <rect x="83" y="107" width="294" height="72" rx="12" fill="#203959"/>
+    <text x="230" y="138" font-size="30" fill="white">ReValue</text>
+    <text x="230" y="164" font-size="19" font-weight="normal" fill="#dceaf9">Marginal value selection</text>
+    <use xlink:href="#compact" x="113" y="200"/>
+    <use xlink:href="#segment" x="139" y="200" color="#107f79"/>
+    <use xlink:href="#compact" x="209" y="200"/>
+    <use xlink:href="#compact" x="235" y="200"/>
+    <use xlink:href="#segment" x="261" y="200" color="#107f79"/>
+    <use xlink:href="#compact" x="331" y="200"/>
+    <text x="230" y="271" font-size="25">Hybrid context</text>
+  </g>
+</svg>

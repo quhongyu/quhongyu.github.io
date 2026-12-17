@@ -99,6 +99,18 @@
     "topics": []
   },
   {
+    "title": "What Still Matters: Compressing Long Context via Set-Conditioned Marginal Value",
+    "authors": "Ling Xing, Langming Liu, <b>Hongyu Qu</b>, Yujin Yuan, Wenbo Su, Bo Zheng, Alex Jinpeng Wang, Rui Yan",
+    "venue": "International Conference on Learning Representations (<b>ICLR</b>), 2027.",
+    "year": 2027,
+    "image": "ReValue.svg",
+    "titleUrl": "https://openreview.net/forum?id=OZHyyRWCZW",
+    "url": "https://openreview.net/pdf?id=OZHyyRWCZW",
+    "topics": [
+      "MLLM"
+    ]
+  },
+  {
     "title": "MLLM-Assisted Attribute Contrastive Network for Zero-Shot Object Counting",
     "authors": "Yankang Ji, <b>Hongyu Qu</b>, Chufan Yi, Fang Zhao, Zheng Zhang, Guo-Sen Xie",
     "venue": "AAAI Conference on Artificial Intelligence (<b>AAAI</b>), 2027.",
@@ -174,17 +186,17 @@
   },
   {
     "title": "Beyond Retrieval: Progressive Latent Memory Evolution for Streaming Video Understanding",
-    "authors": "<b>Hongyu Qu</b>, Guangming Yao, Ling Xing, Xiaobin Hu, Rongxing Ding, Guibin Zhang, Fan Zhang, Yi Yuan, Xiangbo Shu, Shuicheng Yan",
-    "year": 2026,
+    "authors": "<b>Hongyu Qu</b>, Guangming Yao, Ling Xing, Xiaobin Hu, Rongxing Ding, Guibin Zhang, Fan Zhang, Yi Yuan, Guo-Sen Xie, Xiangbo Shu, Shuicheng Yan",
+    "year": 2027,
     "arxiv": "2609.04131",
     "image": "LatentStream.png",
     "topics": [
       "Video Understanding (eg. Video LLM, Video Agent)",
       "MLLM"
     ],
-    "venue": "<b>arXiv</b> preprint arXiv:2609.04131, 2026.",
-    "url": "https://arxiv.org/abs/2609.04131",
-    "status": "preprint"
+    "venue": "International Conference on Learning Representations (<b>ICLR</b>), 2027.",
+    "titleUrl": "https://openreview.net/forum?id=hoVTOkIhvt",
+    "url": "https://arxiv.org/abs/2609.04131"
   },
   {
     "title": "One Set, Every Step: Horizon-Resolved Token Pruning for Vision-Language-Action Models",
