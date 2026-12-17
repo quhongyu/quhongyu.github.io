@@ -46,7 +46,8 @@ assert(articles[0] === iclr2027[0] && articles[0].includes('Beyond Retrieval:') 
 assert(iclr2027[1].includes('What Still Matters:') && iclr2027[1].includes('Langming Liu, <b>Hongyu Qu</b>, Yujin Yuan'), 'Show the ICLR 2027 collaboration with the correct author order.');
 assert.deepEqual(displayedTopics[0], ['Multimodal Understanding & Generation', 'MLLM & Agentic Systems']);
 assert.deepEqual(displayedTopics[articles.indexOf(iclr2027[1])], ['MLLM & Agentic Systems']);
-assert(html.includes('Two papers have been accepted at <strong>ICLR 2027</strong>'), 'Missing ICLR 2027 news.');
+assert(iclr2027[1].includes('src="Figures/ReValue.png"'), 'Use the original ReValue framework figure.');
+assert(html.includes('Two papers are accepted at <strong>ICLR 2027</strong>'), 'Missing ICLR 2027 news.');
 const clusPro = articles.findIndex(article => article.includes('https://arxiv.org/pdf/2502.06501'));
 assert.deepEqual(displayedTopics[clusPro], [], 'ClusPro must appear in All only.');
 const omniGaze = articles.findIndex(article => article.includes('https://arxiv.org/abs/2510.13660'));
